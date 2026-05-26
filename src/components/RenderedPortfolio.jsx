@@ -2,7 +2,7 @@ import { Globe, ExternalLink, Mail, Award, BookOpen, Briefcase } from 'lucide-re
 import { fileSystem } from '../data/filesystem';
 import { X } from 'lucide-react';
 
-export default function RenderedPortfolio({ onClose, isMobileView }) {
+export default function RenderedPortfolio({ onClose }) {
   // Parse data securely for the preview
   const homeData = JSON.parse(fileSystem['home.json'].content);
 
@@ -21,18 +21,16 @@ export default function RenderedPortfolio({ onClose, isMobileView }) {
   ];
 
   return (
-    <div className={`flex flex-col h-full bg-[#0a0a0f] text-slate-200 relative z-50 ${isMobileView ? 'w-full' : 'border-l border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)]'}`}>
+    <div className="flex flex-col h-full bg-[#0a0a0f] text-slate-200 border-l border-white/10 relative shadow-[0_0_50px_rgba(0,0,0,0.5)] z-50">
       {/* Browser Bar */}
-      {!isMobileView && (
-        <div className="h-10 bg-[#16161e] border-b border-white/10 flex items-center px-4 justify-between shrink-0">
-          <div className="flex items-center gap-2 text-slate-400 text-xs font-sans bg-black/40 px-3 py-1.5 rounded-md shadow-inner w-full max-w-sm border border-white/5">
-            <Globe size={12} className="text-indigo-400" /> raahul.dev
-          </div>
-          <button onClick={onClose} className="p-1.5 hover:bg-white/10 rounded-md text-slate-400 hover:text-white transition-colors">
-            <X size={16} />
-          </button>
+      <div className="h-10 bg-[#16161e] border-b border-white/10 flex items-center px-4 justify-between shrink-0">
+        <div className="flex items-center gap-2 text-slate-400 text-xs font-sans bg-black/40 px-3 py-1.5 rounded-md shadow-inner w-full max-w-sm border border-white/5">
+          <Globe size={12} className="text-indigo-400" /> raahul.dev
         </div>
-      )}
+        <button onClick={onClose} className="p-1.5 hover:bg-white/10 rounded-md text-slate-400 hover:text-white transition-colors">
+          <X size={16} />
+        </button>
+      </div>
 
       {/* Scrollable Content */}
       <div className="flex-1 overflow-y-auto relative font-sans hide-scrollbar">

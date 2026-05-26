@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import IDEContainer from './components/IDEContainer';
 import Sidebar from './components/Sidebar';
 import EditorWindow from './components/EditorWindow';
@@ -8,27 +8,25 @@ import RenderedPortfolio from './components/RenderedPortfolio';
 function App() {
   const [activeFile, setActiveFile] = useState('home.json');
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 1024); // Breakpoint for IDE vs Mobile
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-
-  // Dedicated Mobile Version: Skip the complex IDE and show the beautiful portfolio
-  if (isMobile) {
-    return (
-      <div className="h-screen w-full bg-[#0a0a0f]">
-        <RenderedPortfolio onClose={() => {}} isMobileView={true} />
-      </div>
-    );
-  }
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
-    <IDEContainer>
-      <Sidebar activeFile={activeFile} setActiveFile={setActiveFile} />
+    <IDEContainer toggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)}>
+      {/* Mobile Sidebar Backdrop (Click to close) */}
+      {isSidebarOpen && (
+        <div 
+          className="md:hidden absolute inset-0 z-40 bg-black/50 backdrop-blur-sm"
+          onClick={() => setIsSidebarOpen(false)}
+        />
+      )}
+      <Sidebar 
+        activeFile={activeFile} 
+        setActiveFile={(file) => {
+          setActiveFile(file);
+          setIsSidebarOpen(false); // Auto-close sidebar on mobile after selection
+        }} 
+        isOpen={isSidebarOpen} 
+      />
       <div className={`flex-1 flex flex-col min-w-0 ${isPreviewOpen ? 'border-r border-white/10 hidden lg:flex' : ''}`}>
         <EditorWindow 
           activeFile={activeFile} 

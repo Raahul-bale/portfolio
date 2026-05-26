@@ -9,11 +9,11 @@ const getIcon = (filename) => {
   return <FileBadge size={16} className="text-[#bb9af7]" />;
 };
 
-export default function Sidebar({ activeFile, setActiveFile }) {
+export default function Sidebar({ activeFile, setActiveFile, isOpen }) {
   const files = Object.keys(fileSystem);
 
   return (
-    <div className="w-64 bg-[#16161e] border-r border-white/10 flex-col select-none hidden md:flex shrink-0">
+    <div className={`w-64 bg-[#16161e] border-r border-white/10 flex-col select-none shrink-0 ${isOpen ? 'flex absolute inset-y-0 left-0 z-50 h-full shadow-[50px_0_100px_rgba(0,0,0,0.8)]' : 'hidden'} md:relative md:flex`}>
       <div className="p-4 text-xs font-bold text-[#565f89] tracking-wider">EXPLORER</div>
       
       <div className="flex flex-col">
