@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tokyo-bg: #1a1b26;
+  --color-tokyo-sidebar: #16161e;
+  --color-tokyo-text: #c0caf5;
+  --color-tokyo-keyword: #bb9af7;
+  --color-tokyo-string: #9ece6a;
+  --color-tokyo-comment: #565f89;
+  --color-tokyo-highlight: #292e42;
+  
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-tokyo-bg);
+    color: var(--color-tokyo-text);
+    font-family: var(--font-mono);
+    margin: 0;
+    overflow: hidden;
+  }
+}
+
+/* PrismJS Tokyo Night Overrides */
+code[class*="language-"],
+pre[class*="language-"] {
+  color: var(--color-tokyo-text);
+  text-shadow: none;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.5;
+  direction: ltr;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  tab-size: 2;
+  hyphens: none;
+}
+
+/* Code blocks */
+pre[class*="language-"] {
+  padding: 1em;
+  margin: 0;
+  overflow: auto;
+  background: transparent;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: var(--color-tokyo-comment);
+}
+
+.token.punctuation {
+  color: #89ddff;
+}
+
+.token.namespace {
+  opacity: .7;
+}
+
+.token.property,
+.token.tag,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  color: #f7768e; /* Tokyo Red */
+}
+
+.token.boolean,
+.token.number {
+  color: #ff9e64; /* Tokyo Orange */
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  color: var(--color-tokyo-string);
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+  color: #89ddff;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.function,
+.token.class-name {
+  color: #7aa2f7; /* Tokyo Blue */
+}
+
+.token.keyword {
+  color: var(--color-tokyo-keyword);
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+  color: #e0af68; /* Tokyo Yellow */
+}
+
+/* Interactive elements inside code */
+.interactive-string:hover {
+  text-decoration: underline;
+  cursor: pointer;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .7; }
+}
